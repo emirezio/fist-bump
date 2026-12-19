@@ -1,6 +1,31 @@
+![L’Inverno — Emir Ghasemi](docs/winter/assets/winter.png)
+
 # Fist-Bump
 
-Fist-Bump is a Python-based implementation inspired by Huawei's hand-gesture file-sharing feature. The goal of this project is to enable users to share files via hand gestures detected by a webcam or video feed. The latest updates include enhanced directory management, improved modularity, and a more robust implementation of multithreading for sending and receiving files. Your contributions and ideas are highly welcomed to enhance this project further.
+**Pass a screenshot between two computers with a hand gesture.** Inspired by Huawei’s gesture sharing, Fist-Bump uses a webcam and a local network.
+
+[Quick start](#requirements) · [Türkçe](README_TR.md) · [Listen to Copper in the Snow · 0:33](docs/winter/assets/copper.mp3)
+
+> Use a trusted network and keep sensitive content off screen. This prototype sends screenshots without encryption or peer authentication.
+
+![I · Allegro non molto](docs/winter/assets/I.svg)
+
+**The camera watches.** OpenCV reads the webcam feed. [HandTracker](core/hand_detector.py) uses MediaPipe landmarks to distinguish an open hand from a fist.
+
+![II · Largo](docs/winter/assets/II.svg)
+
+**A one-second pause.** Open your hand at the receiving computer to start searching for a sender. At the sending computer, hold your hand open for at least a second, then close it. [Fist-Bump](main.py) captures the screen.
+
+![III · Allegro](docs/winter/assets/III.svg)
+
+**The image travels.** [NetworkHandler](core/network_manager.py) uses UDP for local discovery and TCP to transfer the screenshot. The transfer runs in a separate thread so the camera can keep watching.
+
+<details>
+<summary>About the music</summary>
+
+*Copper in the Snow* is an original miniature in F minor inspired by Vivaldi’s *Winter*. [The Python score](docs/winter/conductor.py) uses NumPy to synthesize three movements. Run it separately to render a stereo WAV. The app itself does not play music.
+
+</details>
 
 ---
 
@@ -52,7 +77,7 @@ pip install -r requirements.txt
 
 - The program uses a `HandTracker` class to identify hand landmarks and detect the openness or closedness of the hand.
 - Based on the detected gestures:
-  - A **closed fist** triggers the program to take a screenshot and send it to a predefined recipient.
+  - Closing your fist after the one-second hold sends a screenshot to a discovered peer.
   - An **open hand** triggers the program to listen for incoming files.
 - The `NetworkHandler` handles the sending and receiving of files over a local network.
 - Logging and directory management are handled using the `Config` class for better modularity and debugging.
